@@ -1,0 +1,76 @@
+experiment_name: OCTBridge_clean_joint
+output_dir: runs
+seed: 42
+data:
+  oct2017_root: OCT2017_clean
+  octc8_root: RetinalOCT_Dataset_clean
+  image_size: 256
+  batch_size_per_domain: 16
+  num_workers: 0
+  balanced_sampler: true
+  pin_memory: false
+  oct2017_stratified_val_from_train: false
+  oct2017_val_fraction: 0.05
+model:
+  backbone: convnextv2_tiny.fcmae_ft_in22k_in1k
+  pretrained: true
+  embed_dim: 384
+  num_normal_prototypes: 8
+  ssm_layers: 2
+  ssm_dropout: 0.1
+  prototype_temperature: 0.07
+  nar_temperature: 0.1
+  vertical_bias_strength: 2.0
+  enable_nar: true
+  enable_brem: true
+  enable_counterfactual_style: true
+  enable_prototype_transport: true
+train:
+  epochs: 25
+  steps_per_epoch: 600
+  warmup_epochs: 3
+  aux_start_epoch: 1
+  aux_ramp_epochs: 4
+  lr_head: 0.0001
+  lr_backbone: 1.0e-05
+  weight_decay: 0.05
+  label_smoothing: 0.05
+  grad_clip: 1.0
+  amp: true
+  patience: 7
+  checkpoint_weight_oct2017: 0.25
+  checkpoint_weight_octc8: 0.75
+loss:
+  cls: 1.0
+  prototype_transport: 0.03
+  counterfactual: 0.05
+  contrastive: 0.03
+  normal_residual: 0.01
+  prototype_diversity: 0.001
+  contrastive_temperature: 0.1
+  sinkhorn_epsilon: 0.05
+  sinkhorn_iterations: 20
+evaluation:
+  enable_umap: false
+  enable_tsne: false
+  bootstrap_samples: 1000
+  gradcam_examples_per_class: 2
+  embedding_max_points: 5000
+  latency_warmup: 10
+  latency_runs: 50
+integrity:
+  require_clean_marker: true
+  marker_name: .OCTBRIDGE_CLEAN_READY.json
+  expected_test_counts:
+    OCT2017/CNV: 250
+    OCT2017/DME: 250
+    OCT2017/DRUSEN: 250
+    OCT2017/NORMAL: 250
+    OCT-C8/AMD: 350
+    OCT-C8/CNV: 350
+    OCT-C8/CSR: 350
+    OCT-C8/DME: 350
+    OCT-C8/DR: 350
+    OCT-C8/DRUSEN: 350
+    OCT-C8/MH: 350
+    OCT-C8/NORMAL: 350

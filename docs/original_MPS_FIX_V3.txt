@@ -1,0 +1,11 @@
+MPS Fix V3
+==========
+1. Replaced indexed global->local label assignment with comparison-based mapping.
+   This avoids Apple MPS indexed-assignment issues.
+2. Joint batches now explicitly assign OCT2017 domain=0 and OCT-C8 domain=1.
+3. Added sanity_check_labels.py.
+
+Run:
+  python3 sanity_check_labels.py
+then:
+  python3 run_experiment.py --config config_debug.yaml

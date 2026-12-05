@@ -1,0 +1,12 @@
+{
+  "parameters": 30253064,
+  "trainable_parameters": 30253064,
+  "model_state_size_mb": 115.4063720703125,
+  "estimated_flops": null,
+  "estimated_gflops": null,
+  "flops_note": "FLOP estimation unavailable: No module named 'fvcore'",
+  "latency_ms_batch1_mean": 14.290769221552182,
+  "throughput_images_per_second_batch1": 69.97523957575922,
+  "device": "mps",
+  "input_size": 256
+}

@@ -1,0 +1,2 @@
+variant,seed,oct2017_accuracy,oct2017_macro_f1,oct2017_macro_auroc,octc8_accuracy,octc8_macro_f1,octc8_macro_auroc,source
+full,42,0.925,0.9242,0.9686,0.9482,0.9483,0.988,revised manuscript; rounded reported values; raw log not supplied

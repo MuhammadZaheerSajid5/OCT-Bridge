@@ -1,0 +1,67 @@
+experiment_name: OCTBridge_joint
+output_dir: runs
+seed: 42
+
+data:
+  oct2017_root: "./OCT2017"
+  octc8_root: "./RetinalOCT_Dataset"
+  image_size: 256
+  batch_size_per_domain: 16
+  num_workers: 0
+  balanced_sampler: true
+  pin_memory: false
+  # Keep false for the first comparable run using the provided train/val/test folders.
+  # For final paper experiments, config_paper.yaml enables a larger stratified OCT2017 validation split.
+  oct2017_stratified_val_from_train: false
+  oct2017_val_fraction: 0.05
+
+model:
+  backbone: "convnextv2_tiny.fcmae_ft_in22k_in1k"
+  pretrained: true
+  embed_dim: 384
+  num_normal_prototypes: 8
+  ssm_layers: 2
+  ssm_dropout: 0.10
+  prototype_temperature: 0.07
+  nar_temperature: 0.10
+  vertical_bias_strength: 2.0
+  enable_nar: true
+  enable_brem: true
+  enable_counterfactual_style: true
+  enable_prototype_transport: true
+
+train:
+  epochs: 25
+  steps_per_epoch: 600
+  warmup_epochs: 3
+  aux_start_epoch: 1
+  aux_ramp_epochs: 4
+  lr_head: 0.00010
+  lr_backbone: 0.00001
+  weight_decay: 0.05
+  label_smoothing: 0.05
+  grad_clip: 1.0
+  amp: true
+  patience: 7
+  checkpoint_weight_oct2017: 0.25
+  checkpoint_weight_octc8: 0.75
+
+loss:
+  cls: 1.0
+  prototype_transport: 0.03
+  counterfactual: 0.05
+  contrastive: 0.03
+  normal_residual: 0.01
+  prototype_diversity: 0.001
+  contrastive_temperature: 0.10
+  sinkhorn_epsilon: 0.05
+  sinkhorn_iterations: 20
+
+evaluation:
+  enable_umap: false
+  enable_tsne: false
+  bootstrap_samples: 1000
+  gradcam_examples_per_class: 2
+  embedding_max_points: 5000
+  latency_warmup: 10
+  latency_runs: 50

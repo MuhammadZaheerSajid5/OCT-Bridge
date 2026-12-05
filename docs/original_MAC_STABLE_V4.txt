@@ -1,0 +1,18 @@
+Mac Stable V4
+=============
+The model training was healthy; the prior crash occurred during post-training
+embedding visualization.
+
+Changes:
+- num_workers: 0 on macOS
+- pin_memory: false
+- UMAP/t-SNE disabled during the training/evaluation process
+- UMAP forced to n_jobs=1 if enabled later
+- separate make_embedding_plots.py added
+
+Run:
+  python3 run_experiment.py --config config_debug.yaml
+then:
+  python3 run_experiment.py --config config.yaml
+
+UMAP/t-SNE can be generated later from saved NPZ predictions in a separate process.

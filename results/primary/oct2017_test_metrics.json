@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.917,
+  "balanced_accuracy": 0.917,
+  "macro_precision": 0.9321102158072035,
+  "macro_recall_sensitivity": 0.917,
+  "macro_f1": 0.9159209341832062,
+  "weighted_f1": 0.9159209341832063,
+  "macro_specificity": 0.972333333333332,
+  "macro_auroc_ovr": 0.9616093333333333,
+  "macro_average_precision": 0.9018321341280634,
+  "ece_15bin": 0.033694132208824154,
+  "multiclass_brier": 0.14908301456068884,
+  "negative_log_likelihood": 0.3392884231923939,
+  "loss": 0.33928842848539353
+}
